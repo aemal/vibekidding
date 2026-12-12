@@ -1457,13 +1457,14 @@
             "title": "Configure real sender and verify inbox delivery and cross-device email login",
             "description": "Needs sender domain/API credentials. No actual email has been sent or accepted as delivered.",
             "details": "",
-            "status": "pending",
+            "status": "blocked",
             "dependencies": [],
             "parentTaskId": 52,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-12T14:26:32.692Z"
           }
         ],
-        "updatedAt": "2026-12-12T14:14:43.921Z",
+        "updatedAt": "2026-12-12T14:26:32.692Z",
         "metadata": {
           "verification": "Invite-only OTP request/verify implemented, durable expiry/resend/attempt limits and singleuse tests pass. Two real SQLite account/session route tests isolate projects, jobs, sources, env, providers anddownloads. Chrome verifies honest uninvitederror and passwordfallback. Realemaildelivery blocked: no RESEND_API_KEY or STUDIO_MAIL_FROM configured. Userquestionpending; noemail sent.",
           "publicSignupVerification": "Fresh public installations cannot bypass invitations through password setup: service and route reject registration, session reports inviteOnly=true and setupRequired=false. Existing password accounts remain usable. Regression and full V2 suites pass (24 V2 plus7 controller tests). Rebuilt Docker confirms setup403 and correct session flags. Real email delivery still requires configured sender and key."
@@ -1591,13 +1592,14 @@
             "title": "Deploy and validate on the actual VM with public DNS/TLS",
             "description": "Needs VM SSH destination/domain. No host purchase or public deployment performed.",
             "details": "",
-            "status": "pending",
+            "status": "blocked",
             "dependencies": [],
             "parentTaskId": 60,
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-12T14:26:32.697Z"
           }
         ],
-        "updatedAt": "2026-12-12T13:58:15.110Z"
+        "updatedAt": "2026-12-12T14:26:32.697Z"
       },
       {
         "id": "61",
@@ -1648,7 +1650,7 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-12T14:24:53.395Z",
+      "lastModified": "2026-12-12T14:26:32.697Z",
       "taskCount": 62,
       "completedCount": 50,
       "tags": [
