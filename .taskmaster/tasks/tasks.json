@@ -1438,11 +1438,32 @@
         "description": "One verified email per family with shared projects across devices; implement after core deployment.",
         "details": "",
         "testStrategy": "OTP expiry, replay/rate limits, invitation limits and cross-account access tests.",
-        "status": "blocked",
+        "status": "in-progress",
         "dependencies": [],
         "priority": "high",
-        "subtasks": [],
-        "updatedAt": "2026-10-23T09:43:03.029Z",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Resend/SMTP transport and verified email linking for existing accounts",
+            "description": "Code and tests: purpose/account-bound OTP, email uniqueness, existing projects preserved, optional Gmail/Workspace adapter. 16 mail/link/OTP checks pass; live delivery separate.",
+            "details": "",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 52,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Configure real sender and verify inbox delivery and cross-device email login",
+            "description": "Needs sender domain/API credentials. No actual email has been sent or accepted as delivered.",
+            "details": "",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 52,
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-12-12T14:14:43.921Z",
         "metadata": {
           "verification": "Invite-only OTP request/verify implemented, durable expiry/resend/attempt limits and singleuse tests pass. Two real SQLite account/session route tests isolate projects, jobs, sources, env, providers anddownloads. Chrome verifies honest uninvitederror and passwordfallback. Realemaildelivery blocked: no RESEND_API_KEY or STUDIO_MAIL_FROM configured. Userquestionpending; noemail sent.",
           "publicSignupVerification": "Fresh public installations cannot bypass invitations through password setup: service and route reject registration, session reports inviteOnly=true and setupRequired=false. Existing password accounts remain usable. Regression and full V2 suites pass (24 V2 plus7 controller tests). Rebuilt Docker confirms setup403 and correct session flags. Real email delivery still requires configured sender and key."
@@ -1544,7 +1565,38 @@
         "status": "in-progress",
         "dependencies": [],
         "priority": "high",
-        "subtasks": [],
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Restore local Docker stack and saved app data",
+            "description": "Production stack healthy. Family Counter rebuilt from source; counter2 and note retained. Real Docker smoke passed npm builds, WebSockets, SQLite across revision and failed-build rollback.",
+            "details": "",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 60,
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Add VM deployment preflight and operator checklist",
+            "description": "Six tests pass; explicit local/public configuration validation with no secrets printed and strict deploy flag handling.",
+            "details": "",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 60,
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Deploy and validate on the actual VM with public DNS/TLS",
+            "description": "Needs VM SSH destination/domain. No host purchase or public deployment performed.",
+            "details": "",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 60,
+            "parentId": "undefined"
+          }
+        ],
         "updatedAt": "2026-12-12T13:58:15.110Z"
       },
       {
@@ -1553,10 +1605,11 @@
         "description": "The V2 account-owned ElevenLabs settings, readiness check and signed-session issuance exist. Real microphone conversation, dictated requirements insertion and mobile behavior have not been accepted. Verify against the V2 account stack, independent of the legacy Supabase voice-relay task.",
         "details": "",
         "testStrategy": "Real microphone start/conversation/stop, provider failure handling, user review before replacing draft, mobile browser and usage evidence. Do not mark complete from signed-URL issuance.",
-        "status": "pending",
+        "status": "in-progress",
         "dependencies": [],
         "priority": "high",
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-12T14:10:02.598Z"
       },
       {
         "id": "62",
@@ -1564,15 +1617,38 @@
         "description": "Current /admin and /parents use the legacy Supabase stack; V2 studio uses SQLite accounts and family BYOK. Define and implement the V2 operator/family management surface without implying existing legacy screens control V2 sessions. Phone insights, alerts and remote lock are currently advertised as planned.",
         "details": "",
         "testStrategy": "Two V2 accounts, authorized admin view and actions, matching studio/mobile state. Verify any phone alert or remote locking feature explicitly before replacing planned landing copy.",
-        "status": "pending",
+        "status": "in-progress",
         "dependencies": [],
         "priority": "medium",
-        "subtasks": []
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement V2 control panel and persistent pause of new activity",
+            "description": "Four HeroUI tabs, V2 operator authorization, redacted setup, account pause/resume and session status; tests pass. Browser acceptance follows final Docker rebuild.",
+            "details": "",
+            "status": "done",
+            "dependencies": [],
+            "parentTaskId": 62,
+            "updatedAt": "2026-12-12T14:24:53.393Z",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implement and validate phone notifications and full remote session locking",
+            "description": "Current account pause only blocks new work; existing published apps continue. Automatic suspicious-activity alerts and phone push delivery remain unimplemented.",
+            "details": "",
+            "status": "pending",
+            "dependencies": [],
+            "parentTaskId": 62,
+            "parentId": "undefined"
+          }
+        ],
+        "updatedAt": "2026-12-12T14:24:53.393Z"
       }
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-12T13:58:15.110Z",
+      "lastModified": "2026-12-12T14:24:53.395Z",
       "taskCount": 62,
       "completedCount": 50,
       "tags": [

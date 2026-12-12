@@ -12,7 +12,7 @@ The account hostname and project slug provide a friendly entry point. The gatewa
 
 ## Studio and accounts
 
-The studio and landing page use HeroUI with VibeBoard's light/dark colors. The initial account is created with a username and password. The same account can be used from a desktop and phone, with separate sessions and shared server-side projects. The initial password account remains available for local setup. Public mode disables first-account password registration and defaults to invite-only email access; previously created password accounts can still sign in. Invite-only email OTP accounts are an additional access path; email delivery and final public acceptance are separate launch checks.
+The studio and landing page use HeroUI with SoloFlight's light/dark theme. The initial account is created with a username and password. The same account can be used from a desktop and phone, with separate sessions and shared server-side projects. The initial password account remains available for local setup. Public mode disables first-account password registration and defaults to invite-only email access; previously created password accounts can still sign in. Invite-only email OTP accounts are an additional access path; email delivery and final public acceptance are separate launch checks.
 
 Generation, revisions, source editing, deployment logs and version history are separate operations. Failed deployment should preserve the previous running application. A source rollback cannot undo a destructive database migration; compatible schema changes remain necessary.
 
@@ -46,8 +46,17 @@ Set `VIBEKIDDING_INVITED_EMAILS` to a comma-separated list of invited parent ema
 
 One normalized email maps to one account. Signing in on a second device shares that account's server-side projects. The initial username/password account is not automatically merged with a new email account; no email ownership is inferred from a username. Email delivery has not yet been verified with a real sender.
 
-## Local acceptance record — October 23
+## Local acceptance record, October 23
 
 On Docker port 3230, native Chrome used the configured OpenAI account and selected `gpt-6-sol` to generate Family Counter with eight source files. The controller built and deployed it. A counter and note survived browser refresh, then survived a manual source edit and redeployment. Source ZIP integrity, the revised file content, and sharing controls were checked. Actual ElevenLabs signed-session issuance passed using the account-owned key; microphone audio and conversation quality were not tested. The rebuilt image includes the runtime-origin CSP build argument, and the embedded preview was verified in native Chrome.
 
 Separate Docker multiplayer acceptance verified two clients, spectators, winning moves, rematch, WebSockets, reload persistence and mobile layout. Backup checksums passed; restoring a copy of app data into a disposable volume passed SQLite integrity checks and retained a room. Full replacement of the running installation from backup was not performed.
+
+
+## December 12 implementation updates
+
+The V2-native operator panel is `/control-panel`. It uses V2 SQLite accounts, shows account/project/setup summaries and can pause new activity. Existing published apps continue to run; automatic suspicious-activity alerts and push notifications are not yet implemented. Operator usernames are configured with `VIBEKIDDING_ADMIN_USERNAMES`; the sole local account can use the panel only in explicit loopback test mode.
+
+`/account-email` can verify an email for an existing password account while retaining its account ID and projects. Email login and account linking use separate, expiring challenges. In public mode the target address must be invited. Resend remains the recommended default sender; Gmail/Workspace SMTP is optional. See [email setup](V2_EMAIL_SETUP.md). Live delivery is separate from tests and configuration.
+
+The chosen deployment remains one Docker VM. See [deployment checklist](V2_DEPLOYMENT_CHECKLIST.md); no Vercel Sandbox dependency or adapter is included.

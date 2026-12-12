@@ -40,3 +40,23 @@ The next implementation step is Task 60, beginning with a local Docker rebuild a
 The full production Docker build passed and studio, gateway and controller reached healthy status on port 3230. The in-app browser successfully used Open local studio, recovered the existing docker-qa account and opened Family Counter with its prior conversation. The old application container was absent, so a rebuild from saved source was initiated through Deploy. Final runtime/data verification is recorded below. Task 60 remains in progress because public hosting is not deployed.
 
 The saved-source rebuild completed successfully through the studio Deploy button. In-app browser Preview shows the original counter value **2** and note **Browser verified: family picnic on Saturday.** after recreation. No new AI request was needed. Local studio link: `http://localhost:3230/studio`. This verifies recovery of the existing app and its database, not new generation or public hosting. Screenshot: `/tmp/vibekidding-v2-resumed-2026-12-12.png`.
+
+## Implementation follow-through
+
+The deployment choice was reconfirmed as the existing single Docker VM. A briefly evaluated Vercel Sandbox dependency was removed; no Sandbox runtime was created. Resend is the recommended email default, with optional Gmail/Workspace SMTP. The user restored verification to active scope.
+
+Implemented and locally verified:
+
+- V2 `/control-panel` with Overview, Accounts, Projects and Setup tabs, configured operator access or the sole explicit loopback tester.
+- Persistent account pause/resume of new activity. A second studio tab shows paused state, disables building, and regains access after resume. Published apps and already-running requests are explicitly outside this pause's scope.
+- `/account-email` can verify an address on the existing account; account ID/projects/passwords/sessions are preserved. Login and linking OTP challenges are purpose/account isolated, with unique email ownership and rechecked public invitations.
+- Resend sender retained, optional bounded Gmail/Workspace SMTP added, and setup diagnostics report configuration without secret values. Browser shows the real missing-sender state and disables sending rather than substituting a code.
+- Read-only Docker/Compose/config/disk preflight, strict script flags and a VM deployment checklist; six tests pass.
+- Compatible dependency updates, including Next 16.5.1 and a Prisma Effect 3.22.1 override: full npm audit reports zero vulnerabilities. Prisma generation and production builds passed.
+- Final 42 V2 plus 7 controller tests, 321 legacy studio/demo tests, zero-warning repository lint, TypeScript and production Docker build passed.
+- Real Docker smoke passed npm install/build/start, SQLite across revisions, WebSocket proxying, failed-build retention and captured dependency locks.
+- In-app browser desktop and 390 CSS-pixel layouts checked for the control panel and account email, with no horizontal document overflow. A primary-tab hover contrast defect found visually was corrected and rebuilt.
+
+A fresh full-app request through the real studio returned OpenAI HTTP401 from the saved family key. The prompt was preserved and the failure displayed. No generated output was fabricated. A replacement family key, VM SSH destination/domain, and authorized sender/domain remain user inputs before those live acceptance steps can be completed. Spoken voice, phone push alerts and automatic suspicious-activity detection are not verified/implemented completion claims.
+
+Task Master now records completed implementation subtasks separately from real email delivery and actual VM deployment; task 62.1 is done after the pause/resume browser check. The parent tasks remain open where live or future behavior remains.

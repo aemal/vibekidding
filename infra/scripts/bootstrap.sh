@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
+if [[ $# -gt 1 || ( $# -eq 1 && "$1" != '--configure-only' ) ]]; then
+  printf '%s\n' 'Usage: infra/scripts/bootstrap.sh [--configure-only]' >&2
+  exit 1
+fi
 command -v python3 >/dev/null || { printf '%s\n' 'Python 3 is required for configuration and backup scripts.' >&2; exit 1; }
 if [[ ! -d "$(dirname "$STACK_ENV")" ]]; then
   mkdir -p "$(dirname "$STACK_ENV")"
