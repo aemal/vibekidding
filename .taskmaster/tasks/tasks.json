@@ -1522,13 +1522,59 @@
         "priority": "medium",
         "subtasks": [],
         "updatedAt": "2026-10-27T12:44:15.524Z"
+      },
+      {
+        "id": "59",
+        "title": "Revalidate V2 and reconcile the deployed template demo with the self-hosted studio",
+        "description": "December 12 restart audit: production /demo serves template-only V1; production /studio returns404. PR29 remains open, local Docker services absent. Restore dependencies, rerun V2 checks, identify persistent Docker data and record remaining demo versus public-release acceptance.",
+        "details": "",
+        "testStrategy": "Fresh V2/controller tests and typecheck; inspect production in in-app browser, PR checks and local Docker inventory. Do not equate historical 49/58 completion with current release readiness.",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-12-12T13:58:06.858Z"
+      },
+      {
+        "id": "60",
+        "title": "Deploy the V2 Docker studio and app runtime to a persistent host",
+        "description": "The public Vercel /demo is the legacy template playground and /studio currently returns404. Deploy the existing V2 Compose stack to the agreed single persistent Docker host, migrate preserved project/account/app volumes, configure studio and runtime URLs, and point landing CTAs to that working studio.",
+        "details": "Do not attempt to host Docker controller, dynamic containers or durable SQLite inside Vercel functions. No VM purchase in scope without a selected host. Preserve existing volumes. Verify create/generate/build/play/revise/save/source ZIP on actual host and two devices.",
+        "testStrategy": "Real-host browser acceptance, existing app data survives restart/redeployment, WebSocket two-client flow and source download; record provider/email/voice gaps separately.",
+        "status": "in-progress",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [],
+        "updatedAt": "2026-12-12T13:58:15.110Z"
+      },
+      {
+        "id": "61",
+        "title": "Verify V2 Samantha voice end to end using the family account",
+        "description": "The V2 account-owned ElevenLabs settings, readiness check and signed-session issuance exist. Real microphone conversation, dictated requirements insertion and mobile behavior have not been accepted. Verify against the V2 account stack, independent of the legacy Supabase voice-relay task.",
+        "details": "",
+        "testStrategy": "Real microphone start/conversation/stop, provider failure handling, user review before replacing draft, mobile browser and usage evidence. Do not mark complete from signed-URL issuance.",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": "62",
+        "title": "Provide a V2 account-compatible administration and parent control panel",
+        "description": "Current /admin and /parents use the legacy Supabase stack; V2 studio uses SQLite accounts and family BYOK. Define and implement the V2 operator/family management surface without implying existing legacy screens control V2 sessions. Phone insights, alerts and remote lock are currently advertised as planned.",
+        "details": "",
+        "testStrategy": "Two V2 accounts, authorized admin view and actions, matching studio/mobile state. Verify any phone alert or remote locking feature explicitly before replacing planned landing copy.",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "medium",
+        "subtasks": []
       }
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-10-27T12:44:15.524Z",
-      "taskCount": 58,
-      "completedCount": 49,
+      "lastModified": "2026-12-12T13:58:15.110Z",
+      "taskCount": 62,
+      "completedCount": 50,
       "tags": [
         "master"
       ]
