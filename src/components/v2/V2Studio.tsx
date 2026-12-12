@@ -95,15 +95,20 @@ export function V2Studio() {
   } | null>(null);
   const drafts = useRef<Record<string, string>>({});
   const mounted = useRef(true);
+  const accountEpoch = useRef(0);
+  const activeUser = useRef<string | null>(null);
   const promptRef = useRef<HTMLTextAreaElement>(null);
   const dirty = Object.keys(edits).length > 0;
-  const locked = busy || activeJob(detail);
+  const locked = busy || activeJob(detail) || !!session?.paused;
+  const sessionUserId = session?.user?.userId;
   const currentFile =
     detail?.files.find((file) => file.path === filePath) || detail?.files[0];
   const loadSession = useCallback(async () => {
     setSessionError("");
     try {
-      setSession(await api<StudioSession>("/api/v2/auth/session"));
+      const next = await api<StudioSession>("/api/v2/auth/session");
+      activeUser.current = next.user?.userId || null;
+      setSession(next);
     } catch (e) {
       setSessionError(
         e instanceof Error ? e.message : "Studio is unavailable.",
@@ -111,16 +116,18 @@ export function V2Studio() {
     }
   }, []);
   const loadProjects = useCallback(async () => {
+    const started = accountEpoch.current;
     const response = await api<{ projects: StudioProject[] }>(
       "/api/v2/projects",
     );
-    if (mounted.current) setProjects(response.projects);
+    if (mounted.current && started === accountEpoch.current) setProjects(response.projects);
   }, []);
   const loadDetail = useCallback(async (id: string) => {
+    const started = accountEpoch.current;
     const response = await api<ProjectDetail>(
       `/api/v2/projects/${encodeURIComponent(id)}`,
     );
-    if (mounted.current && selection.current === id) {
+    if (mounted.current && started === accountEpoch.current && selection.current === id) {
       setDetail(response);
       setProjects((previous) => [
         response.project,
@@ -170,6 +177,32 @@ export function V2Studio() {
       live = false;
     };
   }, [session?.user, loadProjects, loadDetail]);
+  useEffect(() => {
+    if (!sessionUserId) return;
+    const userId = sessionUserId;
+    const refresh = () => {
+      void api<StudioSession>("/api/v2/auth/session").then(next => {
+        if (!mounted.current || activeUser.current !== userId) return;
+        if (next.user?.userId !== userId) {
+          accountEpoch.current++;
+          activeUser.current = next.user?.userId || null;
+          selection.current = null;
+          drafts.current = {};
+          editBase.current = null;
+          setSelected(null); setDetail(null); setProjects([]); setEdits({});
+          setPrompt(""); setError(""); setNotice(""); setAccountSettings(false);
+          setSession(next);
+        } else {
+          setSession(previous => previous?.user?.userId === userId
+            ? { ...previous, paused: next.paused, canManageStudio: next.canManageStudio }
+            : previous);
+        }
+      }).catch(() => {});
+    };
+    const timer = setInterval(refresh, 10000);
+    window.addEventListener("focus", refresh);
+    return () => { clearInterval(timer); window.removeEventListener("focus", refresh); };
+  }, [sessionUserId]);
   useEffect(() => {
     if (!selected) return;
     const timer = setInterval(() => {
@@ -323,6 +356,10 @@ export function V2Studio() {
       return;
     try {
       await api("/api/v2/auth/logout", { method: "POST" });
+      accountEpoch.current++;
+      activeUser.current = null;
+      drafts.current = {};
+      setPrompt("");
       selection.current = null;
       setSelected(null);
       setAccountSettings(false);
@@ -424,6 +461,8 @@ export function V2Studio() {
             >
               <Settings2 size={18} /> AI settings
             </Button>
+            <Link className="v2-nav" href="/account-email"><Check size={18} /> Verify parent email</Link>
+            {session.canManageStudio && <Link className="v2-nav" href="/control-panel"><Settings2 size={18} /> Control panel</Link>}
             <div className="v2-account">
               <span className="v2-avatar">
                 {session.user.username.slice(0, 2).toUpperCase()}
@@ -478,6 +517,7 @@ export function V2Studio() {
               </Button>
             </div>
           </header>
+          {session.paused && <div className="v2-notice" role="status">New activity is paused. You can review and export your projects. Ask the studio administrator to resume building. Existing published apps keep running.</div>}
           {error && (
             <div className="v2-notice v2-error" role="alert">
               <span>{error}</span>
@@ -530,7 +570,7 @@ export function V2Studio() {
                     onChange={(e) => setPrompt(e.target.value)}
                     placeholder="I’d like to make…"
                     maxLength={12000}
-                    disabled={busy}
+                    disabled={busy || !!session.paused}
                     rows={4}
                   />
                   <div className="v2-composer-tools">
@@ -543,7 +583,7 @@ export function V2Studio() {
                     </Button>
                     <Button
                       className="v2-primary"
-                      isDisabled={busy || !prompt.trim()}
+                      isDisabled={busy || !!session.paused || !prompt.trim()}
                       onPress={() => void sendPrompt()}
                     >
                       {busy ? (

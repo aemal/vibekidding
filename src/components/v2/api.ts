@@ -11,6 +11,8 @@ export type StudioSession = {
   setupRequired: boolean;
   inviteOnly?: boolean;
   localTestAccess?: boolean;
+  paused?: boolean;
+  canManageStudio?: boolean;
 };
 export async function api<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {

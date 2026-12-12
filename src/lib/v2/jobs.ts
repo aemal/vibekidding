@@ -1,3 +1,4 @@
+import { isAccountPaused } from "../v2-admin/controls";
 import { randomUUID } from "node:crypto";
 import { appendMessage, getJob, getProject, readVersionFiles, saveJob, saveProject, saveVersion, sourcePath, projectSlug } from "./store";
 import { generateProject } from "./provider";
@@ -49,6 +50,7 @@ async function controllerRequest(route:string, body?:unknown) {
   const data=await response.json();if(!response.ok)throw new Error(typeof data.error==="string"?data.error:`Build controller returned HTTP ${response.status}.`);return data;
 }
 async function deploy(project:Project,job:Job,versionId:string) {
+  if(isAccountPaused(project.ownerId))throw new Error("New activity is paused for this account. The saved source is preserved.");
   job.sourceVersionId=versionId;await saveJob(job);
   project.status="building";await saveProject(project);
   job.logs.push("Source saved. Queuing npm build and deployment.");await saveJob(job);
@@ -71,6 +73,7 @@ async function deploy(project:Project,job:Job,versionId:string) {
   throw new Error("Build did not complete within 12 minutes. Check the controller before retrying.");
 }
 export async function enqueueProjectJob(project:Project,type:Job["type"],prompt="",versionId?:string):Promise<Job>{
+  if(isAccountPaused(project.ownerId))throw new Error("New activity is paused for this account.");
   if(state.active.has(project.id))throw new Error("This project already has work in progress.");
   state.active.add(project.id);
   try{const pending=await getJob(project.id);if(pending && (pending.status==="queued"||pending.status==="running"))throw new Error("Wait for the existing deployment to finish or reconnect to its controller.");}catch(error){state.active.delete(project.id);throw error;}
@@ -81,6 +84,7 @@ export async function enqueueProjectJob(project:Project,type:Job["type"],prompt=
   }catch(error){state.active.delete(project.id);throw error;}
   const work=async()=>{
     try{
+      if(isAccountPaused(project.ownerId))throw new Error("New activity is paused for this account.");
       job.status="running";await saveJob(job);
       let target=versionId || project.currentVersionId;
       if(type!=="deploy"){
