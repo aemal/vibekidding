@@ -29,6 +29,11 @@ jobs:
       - run: npm ci
       - run: npm run lint -- --max-warnings=0
       - run: npm run test:studio
+      - run: npm run test:v2
+      - name: Check single-host deployment preflight
+        run: |
+          python3 infra/scripts/test_preflight.py
+          bash -n infra/scripts/*.sh
       - run: npm run build
       - run: npm run typecheck
       - name: Install isolated test prerequisites
